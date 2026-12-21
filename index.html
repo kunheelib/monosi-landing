@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모노시 출시 알림</title>
+<meta name="claude:search" content="모노시 앱의 출시 알림 신청 페이지입니다. 방문자는 이메일을 남기고 월 구독 의향 질문 하나에 답합니다. 연필 색 글씨와 밝은 회색 바탕, 모노시 심볼과 오늘의 시어 카드 예시가 있는 사전 신청 랜딩 페이지입니다.">
+<meta name="description" content="시어 하나로 세 행. 마음에 남는 행을 짚어 주는 피드백으로 조금 더, 쓴 시는 책장에 쌓여요. 모노시 출시 알림을 받아보세요.">
+<meta property="og:title" content="모노시, 나의 첫 시집">
+<meta property="og:description" content="시어 하나로 세 행이면 돼요. 출시되면 가장 먼저 알려드릴게요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#1E1E1D);--ink:light-dark(#2B2B2B,#F1F1EE);--soft:light-dark(#6B6B6B,#a9a9a2);--line:light-dark(#E4E4E0,#3a3a37);--card:light-dark(#ffffff,#2a2a28);--red:#FF6B6B;--warm:#FFA94D;--cool:#74C0FC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+header,main,footer{max-width:1120px;margin:0 auto;padding-inline:20px}
+header{display:flex;align-items:center;gap:10px;padding-block:20px}
+header b{font-weight:900;font-size:19px;letter-spacing:-.02em}
+.mark{width:40px;height:auto;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:24px 56px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.12;font-weight:900;letter-spacing:-.03em;margin:0 0 16px}
+.lead{font-size:17px;color:var(--soft);margin:0 0 28px;max-width:30em}
+form{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 1px 0 var(--line)}
+label.f{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+input[type=email]{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+input[type=email]:focus-visible,button:focus-visible,.opt input:focus-visible+span,.agree input:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:700;font-size:15px;margin-bottom:4px;padding:0}
+.hint{font-size:13px;color:var(--soft);margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer}
+.opt input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:14px}
+.agree input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+details{margin-top:10px;font-size:13px;color:var(--soft);background:var(--bg);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;min-height:28px}
+details table{width:100%;border-collapse:collapse;margin:8px 0}
+details th,details td{text-align:left;vertical-align:top;padding:6px 0;border-top:1px solid var(--line)}
+details th{width:6.5em;font-weight:500;color:var(--ink)}
+details p{margin:6px 0 2px}
+button{width:100%;margin-top:20px;font:inherit;font-weight:700;font-size:17px;min-height:54px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{font-size:14px;margin:12px 0 0;min-height:1.4em}
+.msg.err{color:#d64545}
+.done{display:none;text-align:center;padding:28px 8px}
+.done h2{font-size:26px;margin:0 0 8px;font-weight:900}
+.done p{color:var(--soft);margin:0}
+.sent form{display:none}.sent .done{display:block}
+.paper{position:relative;background:var(--card);border-radius:28px;padding:28px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.top b{color:var(--ink)}
+.word{text-align:center;margin-top:28px}
+.word strong{display:block;font-size:clamp(48px,7vw,72px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.word i{display:block;font-style:normal;color:var(--soft);font-size:24px;margin:10px 0}
+.word em{font-family:"Gowun Batang",serif;font-style:normal;font-size:clamp(34px,5vw,46px);background:linear-gradient(transparent 58%,color-mix(in srgb,var(--cool) 55%,transparent) 58%);padding:0 10px}
+.lines{margin:26px 8px 0;font-family:"Gowun Batang",serif;font-size:17px}
+.lines div{border-bottom:1px solid var(--line);padding:8px 4px}
+.top span{display:inline-flex;align-items:center;gap:6px}.top svg{width:15px;height:15px;color:var(--cool)}
+.paper .foot{margin:22px 0 0;text-align:center;font-size:15px;color:var(--soft)}
+.three{padding-block:24px 64px}
+.three h2{font-size:clamp(26px,3.6vw,36px);line-height:1.2;font-weight:900;letter-spacing:-.02em;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cards article{background:var(--card);border-radius:24px;overflow:hidden}
+.cards .ic{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:22px 20px 0;border-radius:16px;background:var(--bg)}
+.cards .ic svg{width:26px;height:26px}
+.cards article>div:last-child{padding:14px 20px 22px}
+.cards h3{margin:0 0 6px;font-size:19px;font-weight:900}
+.cards p{margin:0;color:var(--soft);font-size:15px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:28px;padding:22px 24px;border-radius:24px;background:var(--ink);color:var(--bg)}
+.price strong{font-size:30px;font-weight:900}
+.price span{opacity:.8}
+footer{padding-block:28px 48px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer p{margin:4px 0}
+.preview{display:none;font-size:13px;color:var(--soft);margin:10px 0 0;text-align:center}
+.is-preview .preview{display:block}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}.cards{grid-template-columns:minmax(0,1fr)}.paper{max-width:460px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:no-preference){.opt span,button{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 302 244" aria-hidden="true"><path d="M40 200 L110 44 L180 200" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M245 116 A20 20 0 0 1 285 116 L285 190 Q285 204 274.5 217 Q265 229 255.5 217 Q245 204 245 190 Z" fill="currentColor"/><circle cx="265" cy="62" r="17" fill="#FF6B6B"/></svg>
+  <b>모노시</b>
+</header>
+
+<main>
+  <section class="hero">
+    <div id="signup">
+      <h1>시어 하나면,<br>세 행이면 돼요.</h1>
+      <p class="lead">모노시는 매일 시어 하나를 건네고, 마음에 남는 행을 짚어 주는 피드백으로 한 줄을 조금 더 다듬게 도와요. 쓴 시는 내 책장에 차곡차곡 쌓여요. 출시되면 가장 먼저 알려드릴게요.</p>
+
+      <form id="f" novalidate>
+        <label class="f" for="email">알림 받을 이메일</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+
+        <fieldset>
+          <legend>월 3,900원이면 모노시를 쓸 의향이 있나요?</legend>
+          <p class="hint">매일 시어, AI 피드백, 쌓이는 책장을 모두 쓸 수 있는 가격이에요. 솔직하게 골라 주세요.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="intent" id="i-yes" value="yes"><span>쓸 것 같아요</span></label>
+            <label class="opt"><input type="radio" name="intent" id="i-maybe" value="maybe"><span>조금 고민돼요</span></label>
+            <label class="opt"><input type="radio" name="intent" id="i-free" value="free_only"><span>무료라면 쓸게요</span></label>
+          </div>
+        </fieldset>
+
+        <label class="agree"><input type="checkbox" id="agree"><span>만 14세 이상이며, 아래 개인정보 수집·이용에 동의해요. (필수)</span></label>
+        <details>
+          <summary>개인정보 수집·이용 안내 보기</summary>
+          <table>
+            <tr><th>수집 항목</th><td>이메일 주소, 구독 의향 응답, 신청 일시</td></tr>
+            <tr><th>이용 목적</th><td>모노시 출시 소식 안내, 가격 수요 조사(통계로만 사용)</td></tr>
+            <tr><th>보유 기간</th><td>출시 안내 발송 후 지체 없이 파기하며, 늦어도 2027년 12월 31일에 파기해요.</td></tr>
+          </table>
+          <p>동의하지 않을 수 있으며, 동의하지 않으면 출시 알림을 받을 수 없어요. 신청 정보는 언제든 삭제를 요청할 수 있어요.</p>
+          <p id="contact">문의 및 삭제 요청: 인스타그램 <a href="https://www.instagram.com/monosi.app/">@monosi.app</a> DM</p>
+        </details>
+
+        <div class="hp" aria-hidden="true"><label>홈페이지<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button id="go" type="submit">출시되면 알려주세요</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="preview">미리보기 화면이에요. 지금은 신청 내용이 저장되지 않아요.</p>
+      </form>
+
+      <div class="done" role="status">
+        <h2>신청해 주셔서 고마워요</h2>
+        <p>모노시가 준비되면 이메일로 가장 먼저 알려드릴게요.<br>그동안 오늘의 시어로 세 행, 먼저 써 볼까요?</p>
+      </div>
+    </div>
+
+    <div class="paper" aria-label="오늘의 시어 카드 예시">
+      <div class="top"><b>DAY 01</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>오늘의 시어 · 차가움</span></div>
+      <div class="word"><strong>양말</strong><i>×</i><em>외로움</em></div>
+      <div class="lines"><div>한 짝만 남은 서랍 속에서</div><div>너는 아직 발 모양을 하고</div><div>나를 기다린다</div></div>
+      <p class="foot">세 행이면 돼요.</p>
+    </div>
+  </section>
+
+  <section class="three">
+    <h2>겁내지 않고 쓰게,<br>쓴 만큼 쌓이게.</h2>
+    <div class="cards">
+      <article><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div><div><h3>시어 하나</h3><p>매일 단어 하나와 감정 하나가 도착해요. 빈 종이 앞에서 막막할 일이 없어요.</p></div></article>
+      <article><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 11h6"/><path d="M5 3h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></div><div><h3>한 행을 짚어 주는 피드백</h3><p>내 시에서 마음에 남는 한 행을 짚고, 다듬을 곳 하나만 살짝 알려줘요.</p></div></article>
+      <article><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5M9 20V4M14 20l-1.5-14M19 20l-3-13"/><path d="M2 20h20"/></svg></div><div><h3>쌓이는 책장</h3><p>쓴 시는 나만의 책장에 쌓여요. 나중에는 한 권의 시집으로 만들 수 있게 준비 중이에요.</p></div></article>
+    </div>
+    <div class="price"><strong>월 3,900원</strong><span>을 생각하고 있어요. 위 질문에 솔직하게 답해 주시면 가격을 정하는 데 큰 도움이 돼요.</span></div>
+  </section>
+</main>
+
+<footer>
+  <p>모노시 · 출시 준비 중 · 인스타그램 <a href="https://www.instagram.com/monosi.app/">@monosi.app</a></p>
+  <p>시 예시는 모노시가 직접 쓴 샘플이에요.</p>
+</footer>
+
+<script>
+{
+  // 배포 후 Apps Script 웹 앱 URL을 넣으세요. 비어 있으면 미리보기 모드(저장 안 함).
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwHwdtVe4ochqhxsqf1aYsaJBiq1eWgHrBjCbbuJIq34uvlOGEqTMM_64gTpNslwJcj1Q/exec';
+  const CONSENT_VERSION = '2026-12-17';
+
+  const $ = id => document.getElementById(id);
+  const f = $('f'), msg = $('msg'), go = $('go');
+  if (!ENDPOINT) document.body.classList.add('is-preview');
+  const source = (location.search.match(/[?&](?:ref|utm_source)=([\w.-]{1,40})/) || [])[1] || '';
+  const say = (t, err) => { msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); };
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('email').value.trim();
+    const intent = (f.querySelector('input[name=intent]:checked') || {}).value;
+    if (!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(email)) { say('이메일 주소를 다시 확인해 주세요.', 1); $('email').focus(); return; }
+    if (!intent) { say('가격 질문에 하나만 골라 주세요.', 1); return; }
+    if (!$('agree').checked) { say('개인정보 수집·이용에 동의해야 알림을 받을 수 있어요.', 1); return; }
+
+    go.disabled = true; say('보내는 중이에요…');
+    const payload = { email, intent, consent: true, consentVersion: CONSENT_VERSION, source, website: $('website').value };
+    try {
+      if (ENDPOINT) {
+        const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || 'fail');
+      } else {
+        await new Promise(r => setTimeout(r, 500));
+      }
+      f.reset(); say('');
+      document.getElementById('signup').classList.add('sent');
+    } catch (err) {
+      say('잠시 연결이 불안정해요. 한 번만 다시 눌러 주세요.', 1);
+    } finally {
+      go.disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
