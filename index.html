@@ -157,14 +157,14 @@ h1,.lead,#f{animation:up .6s ease-out both}.lead{animation-delay:.12s}#f{animati
         <button type="button" class="pv-open" id="pv-open" aria-haspopup="dialog">개인정보 수집·이용 안내 보기</button>
 
         <div class="hp" aria-hidden="true"><label>홈페이지<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button id="go" type="submit">출시되면 알려주세요</button>
+        <button id="go" type="submit">베타와 출시 소식 알려주세요</button>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
         <p class="preview">미리보기 화면이에요. 지금은 신청 내용이 저장되지 않아요.</p>
       </form>
 
       <div class="done" role="status">
         <h2>신청해 주셔서 고마워요</h2>
-        <p>모노시가 준비되면 이메일로 가장 먼저 알려드릴게요.<br>그동안 매일 밤 9시, 오늘의 시어가 올라와요.<br>댓글로 세 행을 남겨 주세요.</p>
+        <p>비공개 베타가 열리거나 앱이 출시되면 이메일로 알려드릴게요.<br>그동안 매일 밤 9시, 오늘의 시어가 올라와요.<br>댓글로 세 행을 남겨 주세요.</p>
         <p class="go"><a href="https://www.instagram.com/monosi.app/">인스타그램</a><a href="https://www.threads.com/@monosi.app">스레드</a></p>
       </div>
     </div>
@@ -194,10 +194,10 @@ h1,.lead,#f{animation:up .6s ease-out both}.lead{animation-delay:.12s}#f{animati
   <h2 id="pv-t">개인정보 수집·이용 안내</h2>
   <table>
     <tr><th>수집 항목</th><td>이메일 주소, 구독 의향 응답, 신청 일시</td></tr>
-    <tr><th>이용 목적</th><td>모노시 출시 소식 안내, 가격 수요 조사(통계로만 사용)</td></tr>
+    <tr><th>이용 목적</th><td>모노시 비공개 베타 초대와 출시 소식 안내, 가격 수요 조사(통계로만 사용)</td></tr>
     <tr><th>보유 기간</th><td>출시 안내 발송 후 지체 없이 파기하며, 늦어도 2027년 12월 31일에 파기해요.</td></tr>
   </table>
-  <p>동의하지 않을 수 있으며, 동의하지 않으면 출시 알림을 받을 수 없어요. 신청 정보는 언제든 삭제를 요청할 수 있어요.</p>
+  <p>동의하지 않을 수 있으며, 동의하지 않으면 베타 초대와 출시 알림을 받을 수 없어요. 신청 정보는 언제든 삭제를 요청할 수 있어요.</p>
   <p id="contact">문의 및 삭제 요청: 인스타그램 <a href="https://www.instagram.com/monosi.app/">@monosi.app</a> DM</p>
   <button type="button" class="pv-close" id="pv-close" autofocus>확인</button>
 </dialog>
@@ -206,7 +206,7 @@ h1,.lead,#f{animation:up .6s ease-out both}.lead{animation-delay:.12s}#f{animati
 {
   // 배포 후 Apps Script 웹 앱 URL을 넣으세요. 비어 있으면 미리보기 모드(저장 안 함).
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwHwdtVe4ochqhxsqf1aYsaJBiq1eWgHrBjCbbuJIq34uvlOGEqTMM_64gTpNslwJcj1Q/exec';
-  const CONSENT_VERSION = '2026-12-17';
+  const CONSENT_VERSION = '2026-12-22';
 
   const $ = id => document.getElementById(id);
   const f = $('f'), msg = $('msg'), go = $('go');
