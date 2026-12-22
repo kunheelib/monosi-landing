@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>모노시</title>
+<meta property="og:title" content="모노시, 나의 첫 시집">
+<meta property="og:description" content="매일 시어 하나, 세 행이면 돼요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://monosi.app/open">
+<meta property="og:image" content="https://monosi.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 302 244'%3E%3Cpath d='M40 200 L110 44 L180 200' fill='none' stroke='%232B2B2B' stroke-width='46' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M245 116 A20 20 0 0 1 285 116 L285 190 Q285 204 274.5 217 Q265 229 255.5 217 Q245 204 245 190 Z' fill='%232B2B2B'/%3E%3Ccircle cx='265' cy='62' r='17' fill='%23FF6B6B'/%3E%3C/svg%3E">
+<script>
+{
+  // 앱을 여는 주소 (https://monosi.app/open). 앱이 있으면 폰이 이 페이지 대신 앱을 연다 (app/src/lib/appLink.ts).
+  // 이 페이지가 열렸다면 앱이 없거나 컴퓨터다: 폰은 스토어로, 컴퓨터는 랜딩으로.
+  // 스토어에 올라가면 주소를 넣는다. 비어 있는 동안은 랜딩으로 보낸다
+  const APP_STORE = '';
+  const PLAY_STORE = '';
+  const ua = navigator.userAgent;
+  // 아이패드는 자기를 맥이라고 알린다. 손가락이 여러 개 닿는 맥은 아이패드다
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const store = ios ? APP_STORE : /Android/.test(ua) ? PLAY_STORE : '';
+  // 유입 표시(?ref=ig)는 랜딩까지 가져간다. 메일 링크의 to 와 # 뒤의 코드는 넘기지 않는다
+  const query = new URLSearchParams(location.search);
+  query.delete('to');
+  location.replace(store || '/' + (query.size ? '?' + query : ''));
+}
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+</head>
+<body><a href="/">모노시</a></body>
+</html>
