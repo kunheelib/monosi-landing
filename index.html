@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#1E1E1D);--ink:light-dark(#2B2B2B,#F1F1EE);--soft:light-dark(#6B6B6B,#a9a9a2);--line:light-dark(#E4E4E0,#3a3a37);--card:light-dark(#ffffff,#2a2a28);--red:#FF6B6B;--warm:#FFA94D;--cool:#74C0FC}
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#1E1E1D);--ink:light-dark(#2B2B2B,#F1F1EE);--soft:light-dark(#6B6B6B,#a9a9a2);--line:light-dark(#E4E4E0,#3a3a37);--card:light-dark(#ffffff,#2a2a28);--red:#FF6B6B;--warm:#FFA94D;--cool:#74C0FC;--tear:#9775FA;--ok:light-dark(#2F9E44,#69C779)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
@@ -89,6 +89,42 @@ button:disabled{opacity:.5;cursor:default}
 .fb .t{display:block}
 .fb b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
 .fb .fb-h{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--soft);margin-bottom:12px}
+/* 세 줄 써보기 */
+.try{padding-block:40px 72px}
+.try h2{font-size:clamp(26px,3.4vw,32px);line-height:1.2;font-weight:900;letter-spacing:-.03em;margin:0 0 8px}
+.try .sub,.try .note{text-wrap:balance}
+.try .sub{color:var(--soft);margin:0 0 24px}
+.try-card{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;background:var(--card);border-radius:28px;padding:28px;box-shadow:0 1px 0 var(--line)}
+.try-card.fin{grid-template-columns:minmax(0,1fr) 400px}
+.try-card [hidden]{display:none}
+.tw{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);border-radius:22px;padding:32px 16px}
+.tw p{display:flex;align-items:center;gap:6px;margin:0 0 14px;font-size:14px;color:var(--soft)}
+.tw svg{width:15px;height:15px;color:var(--g)}
+.tw strong{font-size:clamp(44px,6.4vw,64px);font-weight:900;line-height:1.1;letter-spacing:-.03em}
+.tw i{font-style:normal;color:var(--soft);font-size:22px;margin:4px 0}
+.tw em{font-family:"Gowun Batang",serif;font-style:normal;font-size:clamp(30px,4.4vw,42px);padding:0 10px;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--g) var(--ga),transparent) 58%)}
+.wr{align-self:center;background:none;border-radius:0;padding:0;box-shadow:none}
+.wr input{display:block;width:100%;height:60px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);caret-color:var(--red);font:700 21px "Gowun Batang",serif}
+.wr input::placeholder{color:var(--soft);opacity:.7;font-size:.86em}
+.wr input:focus{outline:0;border-bottom-color:var(--ink)}.wr input:focus::placeholder{opacity:1}
+.prog{display:flex;align-items:center;gap:6px;margin:20px 0 0;font-size:14px;color:var(--soft)}
+.prog i{width:22px;height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--ink)}.prog span{margin-left:6px}
+.wr button:disabled{opacity:1;background:var(--line);color:var(--soft)}
+.note{margin:14px 0 0;font-size:13px;color:var(--soft);text-align:center}
+.page{display:flex;flex-direction:column;background:var(--bg);border-radius:22px;padding:40px 44px 28px}
+.page .pt{margin:0;font-size:14px;font-weight:700;color:var(--soft)}
+.page .pm{margin:auto 0;padding:36px 0;font:700 28px/2 "Gowun Batang",serif;overflow-wrap:anywhere}
+.page .pm span{display:block}
+.page .pf{display:flex;justify-content:space-between;margin:0;font-size:13px;color:var(--soft)}
+.cta{align-self:center}
+.cta .fin-ok{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:700;color:var(--ok)}.cta .fin-ok svg{width:16px;height:16px}
+.cta h3{font-size:clamp(24px,3vw,28px);line-height:1.25;font-weight:900;letter-spacing:-.03em;margin:12px 0 8px;outline:0}
+.cta .sub{margin:0}
+.cta .line{margin-top:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.cta .again{margin-top:4px;min-height:44px;background:none;color:var(--soft);font-size:15px}
+.cta .note{margin-top:4px}
+@media(max-width:860px){.try{max-width:460px;margin-inline:auto;padding-block:28px 56px}.try-card,.try-card.fin{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}
+.tw{padding:20px 12px 24px}.wr input{height:52px;font-size:18px}.page{padding:28px 24px 20px}.page .pm{font-size:22px;padding:28px 0 32px}}
 footer{padding-block:28px 48px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 footer p{margin:4px 0}
 .preview{display:none;font-size:13px;color:var(--soft);margin:10px 0 0;text-align:center}
@@ -183,6 +219,40 @@ h1,.lead,#f{animation:up .6s ease-out both}.lead{animation-delay:.12s}#f{animati
     </div>
   </section>
 
+  <!-- 세 줄 써보기: 쓴 시는 이 화면에만 있고 어디로도 보내지 않는다. 스크립트가 시어를 넣은 뒤 보인다 -->
+  <section class="try" id="try" aria-labelledby="try-t" hidden>
+    <h2 id="try-t">지금 세 행만 써 볼래요?</h2>
+    <p class="sub">가입 없이 바로 써요.<br>잘 쓰지 않아도 괜찮아요.</p>
+    <div class="try-card" id="try-card">
+      <div class="tw" id="tw">
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="tw-icon"/></svg>오늘의 시어</p>
+        <strong id="tw-word"></strong><i aria-hidden="true">×</i><em id="tw-emo"></em>
+      </div>
+      <form class="wr" id="wr" autocomplete="off">
+        <input aria-label="1행" placeholder="1행 · 장면: 무엇이 보여요?" maxlength="60" enterkeyhint="next">
+        <input aria-label="2행" placeholder="2행 · 감각: 소리, 냄새, 촉감" maxlength="60" enterkeyhint="next">
+        <input aria-label="3행" placeholder="3행 · 마음: 그때 마음은?" maxlength="60" enterkeyhint="done">
+        <p class="prog"><i></i><i></i><i></i><span id="wr-n">세 행이면 돼요 · 0 / 3</span></p>
+        <button id="wr-done" disabled>다 썼어요</button>
+        <p class="note">여기 쓴 시는 저장되지 않고, 어디로도 보내지 않아요.</p>
+      </form>
+      <div class="page" id="page" hidden>
+        <p class="pt" id="page-t"></p>
+        <p class="pm" id="page-m"></p>
+        <p class="pf"><span id="page-d"></span><span>모노시</span></p>
+      </div>
+      <div class="cta" id="cta" hidden>
+        <p class="fin-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="var(--card)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>세 행 완성</p>
+        <h3 id="cta-t" tabindex="-1">이 시, 앱에서<br>이어 써 볼래요?</h3>
+        <p class="sub" id="cta-sub">베타가 열리면 이메일로 알려드릴게요.</p>
+        <button type="button" id="cta-go">베타와 출시 소식 받기</button>
+        <button type="button" class="line" id="cta-copy" aria-live="polite">내 시 복사하기</button>
+        <button type="button" class="again" id="cta-again">다시 쓰기</button>
+        <p class="note">여기 쓴 시는 저장되지 않아요.<br>복사해 두면 앱에서 이어 쓸 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -251,11 +321,104 @@ h1,.lead,#f{animation:up .6s ease-out both}.lead{animation-delay:.12s}#f{animati
       }
       f.reset(); say('');
       document.getElementById('signup').classList.add('sent');
+      signedUp();
     } catch (err) {
       say('잠시 연결이 불안정해요. 한 번만 다시 눌러 주세요.', 1);
     } finally {
       go.disabled = false;
     }
+  });
+
+  // ---- 세 줄 써보기 ----
+  // 밤 9시 게시물과 같은 순서 (피그마 30일 카드, 2일차만 실제로 올린 신호등). 게시 순서가 바뀌면 여기도 고친다.
+  // 게이지: w 따뜻함, c 차가움, t 눈물, b 두 마음
+  const WORDS = '양말 외로움 c,신호등 용기 w,첫눈 설렘 w,버스정류장 아쉬움 t,연필 망설임 b,사랑 용기 w,카페 쓸쓸함 c,엄마 미안함 t,새벽 고요 w,거울 솔직함 b,휴대폰 질투 c,할머니 그리움 t,옥상 해방감 w,손 긴장 c,비밀 부끄러움 b,안개 막막함 c,심장 두근거림 w,어제 후회 t,시계 조급함 c,의자 기다림 b,바다 위로 w,사무실 무기력 c,눈물 서러움 t,아빠 어색함 b,이웃 낯섦 c,약속 믿음 w,성공 허무 t,어깨 책임감 b,내일 불안 c,친구 고마움 w'.split(',').map(x => x.split(' '));
+  const FIRST = Date.parse('2026-12-19T21:00:00+09:00'); // 1일차 밤 9시. 그 뒤로 매일 밤 9시에 다음 시어
+  const GAUGE = {
+    w: ['var(--warm)', '55%', 'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5'],
+    c: ['var(--cool)', '55%', 'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2'],
+    t: ['var(--tear)', '55%', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],
+    b: ['var(--soft)', '35%', 'M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5'],
+  };
+  const DAYS = WORDS.length, day = Math.floor((Date.now() - FIRST) / 864e5);
+  const [word, emotion, gauge] = WORDS[((day % DAYS) + DAYS) % DAYS];
+  const rows = [...$('wr').querySelectorAll('input')], bars = $('wr').querySelectorAll('.prog i');
+  const poem = () => rows.map(r => r.value.trim());
+
+  // 숫자만 센다: 쓰기 시작(start), 다 씀(done), 다 쓴 사람의 신청(signup). 시 내용은 보내지 않는다. 한 번 열 때 하나씩만
+  const counted = {};
+  const count = ev => {
+    if (!ENDPOINT || counted[ev]) return;
+    counted[ev] = true;
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ try: ev }) }).catch(() => {});
+  };
+  // 신청을 마치면 "소식 받기"는 할 일이 끝났으니 숨긴다
+  const signedUp = () => {
+    if (counted.done) count('signup');
+    $('cta-go').hidden = $('cta-sub').hidden = true;
+  };
+
+  const [color, alpha, icon] = GAUGE[gauge];
+  $('tw').style.setProperty('--g', color);
+  $('tw').style.setProperty('--ga', alpha);
+  $('tw-icon').setAttribute('d', icon);
+  $('tw-word').textContent = word;
+  $('tw-emo').textContent = emotion;
+  $('try').hidden = false;
+
+  const update = () => {
+    const n = poem().filter(Boolean).length;
+    bars.forEach((b, i) => b.classList.toggle('on', i < n));
+    $('wr-n').textContent = '세 행이면 돼요 · ' + n + ' / 3';
+    $('wr-done').disabled = n < 3;
+    if (n) count('start');
+  };
+  rows.forEach((row, i) => {
+    row.addEventListener('input', update);
+    row.addEventListener('keydown', e => {
+      if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중
+      if (e.key === 'Enter' && rows[i + 1]) { e.preventDefault(); rows[i + 1].focus(); }
+      if (e.key === 'Backspace' && !row.value && rows[i - 1]) { e.preventDefault(); rows[i - 1].focus(); }
+    });
+    // 여러 행을 붙여 넣으면 아래 칸으로 나눠 넣는다
+    row.addEventListener('paste', e => {
+      const lines = e.clipboardData.getData('text').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+      if (lines.length < 2) return;
+      e.preventDefault();
+      lines.slice(0, 3 - i).forEach((x, j) => { rows[i + j].value = x.slice(0, 60); });
+      update();
+    });
+  });
+
+  const show = done => {
+    $('tw').hidden = $('wr').hidden = done;
+    $('page').hidden = $('cta').hidden = !done;
+    $('try-card').classList.toggle('fin', done);
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollTo = el => el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  $('wr').addEventListener('submit', e => {
+    e.preventDefault();
+    if (poem().some(x => !x)) return;
+    $('page-t').textContent = word + ' × ' + emotion;
+    $('page-m').replaceChildren(...poem().map(x => { const s = document.createElement('span'); s.textContent = x; return s; }));
+    $('page-d').textContent = new Date().toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' });
+    show(true);
+    count('done');
+    $('cta-t').focus({ preventScroll: true });
+    scrollTo($('try'));
+  });
+  $('cta-go').addEventListener('click', () => { scrollTo(f); $('email').focus({ preventScroll: true }); });
+  $('cta-again').addEventListener('click', () => { show(false); rows[0].focus(); }); // 쓴 글은 그대로 두고 이어서 고친다
+  $('cta-copy').addEventListener('click', async () => {
+    const b = $('cta-copy');
+    try {
+      await navigator.clipboard.writeText(poem().join('\n'));
+      b.textContent = '복사했어요';
+    } catch {
+      b.textContent = '복사하지 못했어요. 시를 길게 눌러 복사해 주세요';
+    }
+    setTimeout(() => { b.textContent = '내 시 복사하기'; }, 2500);
   });
 }
 </script>
