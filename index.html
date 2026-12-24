@@ -259,6 +259,7 @@ h1,.lead,#f{animation:up .6s ease-out both}.lead{animation-delay:.12s}#f{animati
   <p>모노시 · 출시 준비 중 · <a href="https://www.instagram.com/monosi.app/">인스타그램</a> · <a href="https://www.threads.com/@monosi.app">스레드</a> @monosi.app</p>
   <p>문의 <a href="mailto:support@monosi.app">support@monosi.app</a></p>
   <p>시와 피드백 예시는 모노시가 만든 샘플이에요.</p>
+  <p>방문한 횟수와 들어온 곳(인스타, 스레드 등)만 숫자로 세요.<br>누가 왔는지는 기록하지 않아요.</p>
 </footer>
 
 <dialog class="pv" id="pv" aria-labelledby="pv-t">
@@ -345,13 +346,22 @@ h1,.lead,#f{animation:up .6s ease-out both}.lead{animation-delay:.12s}#f{animati
   const rows = [...$('wr').querySelectorAll('input')], bars = $('wr').querySelectorAll('.prog i');
   const poem = () => rows.map(r => r.value.trim());
 
+  // 우리가 확인하러 연 것은 세지 않는다: ?ref=me 로 한 번 연 브라우저를 기억한다
+  let ours = source === 'me';
+  try {
+    if (ours) localStorage.setItem('monosi-ours', '1');
+    ours = ours || localStorage.getItem('monosi-ours') === '1';
+  } catch {} // 저장소가 막힌 브라우저에서는 주소에 ref=me 가 있을 때만 뺀다
   // 숫자만 센다: 쓰기 시작(start), 다 씀(done), 다 쓴 사람의 신청(signup). 시 내용은 보내지 않는다. 한 번 열 때 하나씩만
   const counted = {};
   const count = ev => {
-    if (!ENDPOINT || counted[ev]) return;
+    if (!ENDPOINT || ours || counted[ev]) return;
     counted[ev] = true;
     fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ try: ev }) }).catch(() => {});
   };
+  // 방문도 숫자만 센다. 들어온 곳은 주소의 ref 로 나눈다. 미리보기나 시험 화면은 세지 않는다
+  const CAME = new Map([['ig', 'ig'], ['instagram', 'ig'], ['th', 'th'], ['threads', 'th'], ['friend', 'friend']]);
+  if (location.hostname === 'monosi.app') count('visit-' + (CAME.get(source.toLowerCase()) || 'etc'));
   // 신청을 마치면 "소식 받기"는 할 일이 끝났으니 숨긴다
   const signedUp = () => {
     if (counted.done) count('signup');
