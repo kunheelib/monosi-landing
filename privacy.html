@@ -69,6 +69,7 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 <tr><td data-label="구분">접속 정보</td><td data-label="항목">IP 주소, 오류 기록</td><td data-label="목적">인증 메일을 지나치게 많이 보내는 것 막기, 오류 확인 (정상 요청의 IP는 저장하지 않으며, 서버 오류가 났을 때 오류 기록에 남을 수 있음)</td><td data-label="근거">정당한 이익</td></tr>
 <tr><td data-label="구분">이용 보호</td><td data-label="항목">공감과 신고 기록, 이용 제한 여부와 기한, 관리자 작업 기록(회원 번호나 시 번호, 사유, 일시)</td><td data-label="목적">신고 처리, 이용 제한, 이의 신청 처리</td><td data-label="근거">계약 이행, 정당한 이익</td></tr>
 <tr><td data-label="구분">고객 문의</td><td data-label="항목">이메일, 문의 내용, 주고받은 메일</td><td data-label="목적">문의 답변</td><td data-label="근거">계약 이행</td></tr>
+<tr><td data-label="구분">의견 보내기 (선택)</td><td data-label="항목">이용자가 적은 의견(암호화 저장), 앱 종류와 버전, 보낸 일시</td><td data-label="목적">의견 확인, 서비스 개선</td><td data-label="근거">계약 이행, 정당한 이익</td></tr>
 <tr><td data-label="구분">베타 초대</td><td data-label="항목">초대한 이메일(되돌릴 수 없게 바꾼 값과 일부를 가린 주소), 초대한 일시</td><td data-label="목적">초대한 사람인지 확인</td><td data-label="근거">계약 체결 준비</td></tr>
 <tr><td data-label="구분">소식 신청 (선택, 웹사이트)</td><td data-label="항목">이메일, 구독 의향 응답, 신청 일시, 들어온 경로, 안내를 보낸 일시, 수신을 거부한 일시</td><td data-label="목적">베타 초대와 출시 소식 안내, 수요 조사</td><td data-label="근거">동의</td></tr>
 <tr><td data-label="구분">마케팅 수신 (선택)</td><td data-label="항목">이메일, 수신 동의 여부와 동의·철회한 일시</td><td data-label="목적">출시 알림, 새 기능·이벤트 소식 안내</td><td data-label="근거">동의</td></tr>
@@ -98,7 +99,7 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 </div></details>
 <details><summary><span class="no short">3</span><h2>보유 기간과 파기</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
 <ol>
-<li>운영자는 회원 탈퇴 시까지 개인정보를 보유하고, 탈퇴하면 바로 파기합니다. 작성한 시, 공개한 시, AI 피드백 결과와 그 기록(토큰 수, 처리 시간, 요청 시각)도 함께 파기됩니다. 이용자가 지운 시는 지운 날부터 30일 동안 보관한 뒤, 그 시의 고치기 전 글과 AI 피드백 기록, 공감, 신고 기록과 함께 파기합니다. 책으로 묶은 시는 앱에서 지울 수 없으며, <a href="mailto:support@monosi.app">support@monosi.app</a>으로 요청하면 지웁니다. 지우지 않은 시의 AI 피드백 기록은 탈퇴할 때까지 보관합니다.
+<li>운영자는 회원 탈퇴 시까지 개인정보를 보유하고, 탈퇴하면 바로 파기합니다. 작성한 시, 공개한 시, AI 피드백 결과와 그 기록(토큰 수, 처리 시간, 요청 시각)도 함께 파기됩니다. 이용자가 지운 시는 지운 날부터 30일 동안 보관한 뒤, 그 시의 고치기 전 글과 AI 피드백 기록, 공감, 신고 기록과 함께 파기합니다. 책으로 묶은 시는 앱에서 지울 수 없으며, <a href="mailto:support@monosi.app">support@monosi.app</a>으로 요청하면 지웁니다. 지우지 않은 시의 AI 피드백 기록은 탈퇴할 때까지 보관합니다. 의견 보내기로 받은 의견은 보낸 날부터 1년이 지나면 파기하며, 그 전에 탈퇴하면 탈퇴할 때 함께 파기합니다.
 </li>
 <li>자동 백업에 남은 정보는 7일이 지나면 삭제됩니다.
 </li>
@@ -186,7 +187,7 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 <ol>
 <li>관리적 조치: 개인정보를 다루는 사람을 운영자 한 명으로 제한, 이용 제한과 시 열람 같은 관리자 작업 기록 보관
 </li>
-<li>기술적 조치: 전송 구간 암호화(HTTPS), 이메일·시·AI 피드백 암호화 저장, 비밀번호를 되돌릴 수 없게 바꾸어 저장, 데이터베이스 외부 접속 차단, 보안 업데이트
+<li>기술적 조치: 전송 구간 암호화(HTTPS), 이메일·시·AI 피드백·보낸 의견 암호화 저장, 비밀번호를 되돌릴 수 없게 바꾸어 저장, 데이터베이스 외부 접속 차단, 보안 업데이트
 </li>
 <li>물리적 조치: 클라우드 사업자의 보안 인증을 받은 데이터센터 이용
 </li></ol>
