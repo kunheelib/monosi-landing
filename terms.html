@@ -23,6 +23,9 @@ summary svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--soft);stroke
 details[open] h2{font-weight:700}
 details[open] summary svg{transform:rotate(180deg)}
 .body{padding:2px 0 14px}
+h3{font-size:15px;line-height:1.5;margin:22px 0 8px}
+.s{display:block}
+.s+.s{margin-top:4px}
 p{margin:0 0 10px}
 .date{color:var(--soft);font-size:14px;margin:6px 0 0}
 .key{background:var(--card);border-radius:14px;padding:16px 18px;margin:22px 0 12px;font-size:15px}
@@ -32,7 +35,11 @@ p{margin:0 0 10px}
 ol,ul{margin:0 0 10px;padding-left:24px}
 li{margin-bottom:8px;padding-left:2px}
 li::marker{color:var(--soft)}
-li ul{margin:8px 0 0;padding-left:18px}
+li ul{margin:6px 0 0;padding-left:18px}
+li ul li{margin-bottom:5px}
+td ul{margin:0;padding-left:16px}
+td li{margin-bottom:3px}
+td small{display:block;color:var(--soft);font-size:13px;line-height:1.55;margin:1px 0 3px}
 a{color:inherit;text-underline-offset:3px}
 mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 3px}
 table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px;line-height:1.6}
@@ -45,7 +52,8 @@ th{color:var(--soft);font-weight:600;border-top:0}
   tr{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}
   td{border:0;padding:0;margin-top:8px}
   td:first-child{margin-top:0;font-weight:700;font-size:15px}
-  td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--soft);font-size:12px}
+  td{font-size:15px}
+  td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;color:var(--soft);font-size:13px;margin-bottom:1px}
 }
 h2 small{color:var(--soft);font-size:13px;font-weight:400}
 .lead{margin:18px 0 8px}
@@ -71,11 +79,15 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 </li>
 <li>&quot;AI 피드백&quot;은 이용자가 요청한 시에 대해 인공지능이 좋은 행을 찾고 다듬을 점을 제안하는 기능을 말합니다.
 </li>
-<li>&quot;공개&quot;는 이용자가 자신의 시를 다른 이용자가 볼 수 있게 설정하는 것을 말합니다. 공개 범위는 &quot;나만 보기&quot;(기본값), &quot;익명 공개&quot;, &quot;필명 공개&quot;가 있습니다.
+<li><span class="s">&quot;공개&quot;는 이용자가 자신의 시를 다른 이용자가 볼 수 있게 설정하는 것을 말합니다.</span>
+<span class="s">공개 범위는 &quot;나만 보기&quot;(기본값), &quot;익명 공개&quot;, &quot;필명 공개&quot;가 있습니다.</span>
+</li>
+<li>&quot;같이 쓰기&quot;는 이용자의 답을 읽고 인공지능이나 미리 써 둔 글이 질문을 건네 이용자가 시를 이어 쓰게 돕는 기능을 말합니다.
 </li>
 <li>&quot;공유 카드&quot;는 이용자가 자신이 쓴 시(&quot;나만 보기&quot;인 시도 포함)를 이미지로 만들어 서비스 밖으로 공유할 수 있게 하는 기능을 말합니다.
 </li>
-<li>&quot;베타 기간&quot;은 2027년 2월 1일부터 2027년 2월 28일까지를 말합니다. 기간을 바꾸면 이메일로 알립니다.
+<li><span class="s">&quot;베타 기간&quot;은 2027년 2월 1일부터 2027년 2월 28일까지를 말합니다.</span>
+<span class="s">기간을 바꾸면 이메일로 알립니다.</span>
 </li></ol>
 </div></details>
 <details><summary><span class="no">제3조</span><h2>약관의 게시와 변경</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
@@ -84,9 +96,12 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 </li>
 <li>운영자는 관련 법령을 어기지 않는 범위에서 약관을 바꿀 수 있습니다.
 </li>
-<li>약관을 바꿀 때는 시행일 7일 전부터 <a href="https://monosi.app/terms">https://monosi.app/terms</a> 에 알립니다. 이용자에게 불리하게 바뀌는 경우에는 시행일 30일 전부터 알리고, 이메일로 따로 안내합니다.
+<li><span class="s">약관을 바꿀 때는 시행일 7일 전부터 <a href="https://monosi.app/terms">https://monosi.app/terms</a> 에 알립니다.</span>
+<span class="s">이용자에게 불리하게 바뀌는 경우에는 시행일 30일 전부터 알리고, 이메일로 따로 안내합니다.</span>
 </li>
-<li>이용자가 바뀐 약관에 동의하지 않으면 탈퇴할 수 있습니다. 시행일까지 거부 의사를 밝히지 않으면 동의한 것으로 봅니다. 이 내용은 3항의 안내에 함께 적습니다.
+<li><span class="s">이용자가 바뀐 약관에 동의하지 않으면 탈퇴할 수 있습니다.</span>
+<span class="s">시행일까지 거부 의사를 밝히지 않으면 동의한 것으로 봅니다.</span>
+<span class="s">이 내용은 3항의 안내에 함께 적습니다.</span>
 </li></ol>
 </div></details>
 <details><summary><span class="no">제4조</span><h2>회원가입</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
@@ -107,6 +122,11 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 <li>계정이 도용된 것을 알게 되면 바로 운영자에게 알려 주세요.
 </li>
 <li>필명이 다른 사람의 권리를 침해하거나 공서양속에 어긋나는 경우 운영자는 변경을 요청할 수 있습니다.
+</li>
+<li><span class="s">필명은 처음 정하거나 바꾼 뒤 24시간 동안 다시 고칠 수 있고, 그 뒤에는 30일에 한 번 바꿀 수 있습니다.</span>
+<span class="s">비우는 것은 언제나 할 수 있습니다.</span>
+</li>
+<li>다른 이용자가 쓰고 있거나 보호하고 있는 필명과 비슷한 필명, 운영자로 오해할 수 있는 필명은 쓸 수 없습니다.
 </li></ol>
 </div></details>
 <details><summary><span class="no">제6조</span><h2>서비스 내용</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
@@ -116,31 +136,52 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 </li>
 <li>AI 피드백
 </li>
-<li>둘러보기 (공개된 시 읽기와 공감)
+<li><span class="s">둘러보기 (공개된 시 읽기, 공감, 밑줄, 좋아하는 시인).</span>
+<span class="s">공개된 시가 적을 때는 운영자가 쓴 예시 시를 &quot;모노시 예시&quot;라고 표시해 함께 보여 줄 수 있습니다</span>
 </li>
 <li>공유 카드 만들기
 </li>
-<li>시 모음과 시집 관련 기능
+<li>시 모음과 시집 관련 기능 (책 표지에 내 사진 올리기 포함)
 </li>
 <li>쓰기 알림과 서비스 안내 (앱 알림, 이메일)
+</li>
+<li>같이 쓰기
 </li>
 <li>그 밖에 운영자가 정하는 서비스
 </li></ol>
 <p>베타 기간에는 둘러보기처럼 아직 열지 않은 기능이 있을 수 있습니다.</p>
 </div></details>
-<details><summary><span class="no">제7조</span><h2>AI 피드백</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
+<details><summary><span class="no">제7조</span><h2>AI 피드백과 같이 쓰기</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
 <ol>
-<li>AI 피드백은 이용자가 요청한 시에만 제공합니다. 시를 대신 써 주지 않고, 좋은 행과 다듬을 점을 말로 제안합니다.
+<li><span class="s">AI 피드백은 이용자가 요청한 시에만 제공합니다.</span>
+<span class="s">시를 대신 써 주지 않고, 좋은 행과 다듬을 점을 말로 제안합니다.</span>
 </li>
-<li>베타 기간에는 하루 20번까지 AI 피드백을 받을 수 있으며, 횟수는 매일 오후 9시(한국 시간)에 초기화됩니다. 베타 기간이 끝나면 한 주에 시 3편까지, 시 한 편에 2번까지 받을 수 있으며, 편수와 횟수는 매주 월요일 오후 9시(한국 시간)에 초기화됩니다.
+<li><span class="s">베타 기간에는 하루 20번까지 AI 피드백을 받을 수 있으며, 횟수는 매일 오후 9시(한국 시간)에 초기화됩니다.</span>
+<span class="s">베타 기간이 끝나면 한 주에 시 3편까지, 시 한 편에 2번까지 받을 수 있으며, 편수와 횟수는 매주 월요일 오후 9시(한국 시간)에 초기화됩니다.</span>
 </li>
-<li>AI 피드백은 인공지능이 만든 의견입니다. 정확하거나 완전하다고 보장하지 않으니, 사실에 관한 내용은 직접 확인해 주세요. 시의 가치를 평가하지 않습니다.
+<li><span class="s">AI 피드백은 인공지능이 만든 의견입니다.</span>
+<span class="s">정확하거나 완전하다고 보장하지 않으니, 사실에 관한 내용은 직접 확인해 주세요.</span>
+<span class="s">시의 가치를 평가하지 않습니다.</span>
 </li>
-<li>AI 피드백을 만들기 위해 이용자가 요청한 시는 해외(미국)의 AI 서비스 제공자에게 전송됩니다. 자세한 내용은 개인정보 처리방침의 &quot;개인정보의 국외 이전&quot;을 확인해 주세요.
+<li><span class="s">AI 피드백을 만들기 위해 이용자가 요청한 시는 해외(미국)의 AI 서비스 제공자에게 전송됩니다.</span>
+<span class="s">자세한 내용은 개인정보 처리방침의 &quot;개인정보의 국외 이전&quot;을 확인해 주세요.</span>
 </li>
-<li>이용자는 마이에서 AI 피드백을 끌 수 있습니다. 끄면 시가 AI 서비스 제공자에게 전송되지 않으며, AI 피드백 외의 서비스는 그대로 이용할 수 있습니다.
+<li><span class="s">이용자는 마이에서 AI 피드백을 끌 수 있습니다.</span>
+<span class="s">끄면 시와 같이 쓰기의 답이 AI 서비스 제공자에게 전송되지 않습니다.</span>
+<span class="s">이때 같이 쓰기는 미리 써 둔 질문으로만 이용할 수 있으며, 다른 서비스는 그대로 이용할 수 있습니다.</span>
 </li>
-<li>AI 피드백은 다른 이용자에게 보이지 않습니다. 시를 공개해도 피드백은 공개되지 않습니다.
+<li><span class="s">AI 피드백은 다른 이용자에게 보이지 않습니다.</span>
+<span class="s">시를 공개해도 피드백은 공개되지 않습니다.</span>
+</li>
+<li><span class="s">같이 쓰기는 하루에 정해진 횟수까지 이용할 수 있습니다.</span>
+<span class="s">인공지능에게 질문을 받으면 이용자가 적은 답과 앞서 주고받은 말, 쓰던 행이 시를 저장하기 전이라도 해외(미국)의 AI 서비스 제공자에게 전송됩니다.</span>
+<span class="s">이 글은 운영자의 서버에 저장하지 않습니다.</span>
+</li>
+<li><span class="s">이용자가 부탁하면 같이 쓰기는 이용자가 적은 말로 행을 엮어 보여 줄 수 있습니다.</span>
+<span class="s">쓸지 말지는 이용자가 정하며, 완성한 시의 저작권은 제9조에 따릅니다.</span>
+</li>
+<li><span class="s">AI 피드백과 같이 쓰기는 상담이나 의료 서비스가 아닙니다.</span>
+<span class="s">힘든 마음이 보이면 도움받을 수 있는 연락처를 안내할 수 있지만, 모든 신호를 알아보지는 못합니다.</span>
 </li></ol>
 </div></details>
 <details><summary><span class="no">제8조</span><h2>이용 요금</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
@@ -149,26 +190,39 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 </li>
 <li>유료 상품을 시작하려면 먼저 가격, 결제, 해지, 환불 방법을 이 약관에 더하고 제3조에 따라 알립니다.
 </li>
-<li>유료 상품은 이용자가 직접 신청하고 결제할 때만 이용됩니다. 베타 기간이 끝나도 자동으로 결제되지 않습니다.
+<li><span class="s">유료 상품은 이용자가 직접 신청하고 결제할 때만 이용됩니다.</span>
+<span class="s">베타 기간이 끝나도 자동으로 결제되지 않습니다.</span>
 </li></ol>
 </div></details>
 <details><summary><span class="no">제9조</span><h2>시의 저작권과 이용 허락</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
 <ol>
-<li>이용자가 쓴 시의 저작권은 시를 쓴 이용자에게 있습니다. 운영자는 이용자의 시에 대해 저작권을 갖지 않습니다.
+<li><span class="s">이용자가 쓴 시의 저작권은 시를 쓴 이용자에게 있습니다.</span>
+<span class="s">운영자는 이용자의 시에 대해 저작권을 갖지 않습니다.</span>
 </li>
-<li>이용자는 서비스를 운영하는 데 필요한 범위에서 운영자가 시를 저장, 복제, 표시할 수 있도록 허락합니다. 여기에는 AI 피드백을 만들기 위해 시를 전송하는 것이 포함됩니다.
+<li><span class="s">이용자는 서비스를 운영하는 데 필요한 범위에서 운영자가 시를 저장, 복제, 표시할 수 있도록 허락합니다.</span>
+<span class="s">여기에는 AI 피드백과 같이 쓰기를 위해 이용자가 적은 글을 전송하는 것이 포함됩니다.</span>
 </li>
-<li>이용자가 시를 공개하면, 운영자가 그 시를 앱 안 둘러보기에 보여 줄 수 있도록 허락한 것으로 봅니다. 익명 공개는 필명 없이, 필명 공개는 필명과 함께 보여 줍니다.
+<li><span class="s">이용자가 시를 공개하면, 운영자가 그 시를 앱 안 둘러보기에 보여 줄 수 있도록 허락한 것으로 봅니다.</span>
+<span class="s">익명 공개는 필명 없이, 필명 공개는 필명과 함께 보여 줍니다.</span>
+<span class="s">이용자가 책 이름을 보이기로 고르면 필명 공개한 시에 그 책의 이름과 표지를 함께 보여 줍니다.</span>
 </li>
-<li>운영자가 다음 용도로 이용자의 시를 쓰려면 이용자에게 따로 동의를 받습니다. 동의하지 않아도 서비스 이용에는 제한이 없습니다.
+<li><span class="s">운영자가 다음 용도로 이용자의 시를 쓰려면 이용자에게 따로 동의를 받습니다.</span>
+<span class="s">동의하지 않아도 서비스 이용에는 제한이 없습니다.</span>
 <ul>
 <li>모노시 공식 인스타그램, 스레드 등 SNS 게시물과 홍보물</li>
 <li>다른 이용자에게 보내는 시 푸시 알림</li>
 </ul>
 </li>
-<li>이용자가 시를 비공개로 바꾸거나 삭제하면 운영자는 둘러보기에서 지체 없이 내립니다. 다만 이미 서비스 밖으로 공유된 공유 카드 이미지는 운영자가 지울 수 없습니다.
+<li><span class="s">이용자가 시를 비공개로 바꾸거나 삭제하면 운영자는 둘러보기에서 지체 없이 내립니다.</span>
+<span class="s">다만 이미 서비스 밖으로 공유된 공유 카드 이미지는 운영자가 지울 수 없습니다.</span>
 </li>
 <li>운영자는 이용자의 시를 AI 모델 학습에 쓰지 않습니다.
+</li>
+<li><span class="s">책 표지에 올린 사진에도 1항부터 6항까지를 똑같이 적용합니다.</span>
+<span class="s">이용자는 자신이 찍었거나 쓸 권리가 있는 사진만 올려야 하며, 다른 사람의 얼굴이 담긴 사진은 그 사람의 허락 없이 올릴 수 없습니다.</span>
+</li>
+<li><span class="s">시를 처음 공개하는 이용자는 직접 쓴 시만 올리고, 괴롭히거나 상처 주는 글, 음란하거나 폭력적인 글, 광고를 올리지 않기로 약속합니다.</span>
+<span class="s">약속하기 전에는 다른 이용자에게 시가 보이지 않습니다.</span>
 </li></ol>
 </div></details>
 <details><summary><span class="no">제10조</span><h2>이용자의 의무</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
@@ -178,9 +232,11 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 </li>
 <li>다른 사람의 저작권, 명예, 사생활 등 권리를 침해하는 행위
 </li>
-<li>음란하거나 폭력적인 내용, 혐오 표현, 특정인을 향한 괴롭힘을 공개하는 행위
+<li>음란하거나 폭력적인 내용, 혐오 표현, 특정인을 향한 괴롭힘을 시, 필명, 책 이름, 표지 사진으로 공개하는 행위
 </li>
 <li>영리 목적의 광고나 스팸을 올리는 행위
+</li>
+<li>다른 이용자나 운영자인 것처럼 꾸미는 행위
 </li>
 <li>서비스를 비정상적으로 이용하거나 시스템에 부담을 주는 행위 (자동화된 대량 요청 등)
 </li>
@@ -189,17 +245,29 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 </div></details>
 <details><summary><span class="no">제11조</span><h2>신고와 게시 중단</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
 <ol>
-<li>이용자는 공개된 시를 신고할 수 있습니다. 신고한 시는 신고한 사람에게 보이지 않습니다.
+<li><span class="s">이용자는 공개된 시를 신고하거나, 그 시를 쓴 이용자의 시를 보지 않기로 할 수 있습니다.</span>
+<span class="s">신고한 시는 신고한 사람에게 보이지 않습니다.</span>
+<span class="s">보지 않기로 한 것은 상대에게 알리지 않습니다.</span>
 </li>
-<li>운영자는 신고된 시가 제10조를 어겼다고 판단하면 공개를 중단하거나 삭제할 수 있고, 작성자에게 이유를 알립니다.
+<li><span class="s">서로 다른 이용자 3명 이상이 신고한 시는 운영자가 확인할 때까지 둘러보기에서 보이지 않습니다.</span>
+<span class="s">운영자는 신고된 시가 제10조를 어겼다고 판단하면 공개를 중단하거나 삭제할 수 있고, 작성자에게 이유를 알립니다.</span>
 </li>
 <li>자신의 저작권이 침해되었다고 생각하는 사람은 <a href="mailto:support@monosi.app">support@monosi.app</a>으로 게시 중단을 요청할 수 있으며, 운영자는 저작권법에서 정한 절차에 따라 처리합니다.
 </li>
-<li>운영자는 공개된 시에서 자해나 자살 등 위기 신호가 보이면 공개를 잠시 멈추고 도움받을 수 있는 연락처를 안내할 수 있습니다.
+<li><span class="s">공개한 시에 자해나 자살 등 위급함을 나타내는 말이 있으면 둘러보기에 보이기 전에 운영자가 그 시를 읽고 보일지 정합니다.</span>
+<ul><li>그동안과 보이지 않기로 한 뒤에도 시는 쓴 이용자의 서재에 그대로 있으며, 운영자는 도움받을 수 있는 연락처를 안내할 수 있습니다.</li><li>이 확인에는 처음 공개할 때 따로 받는 민감정보 동의가 필요하며, 동의하지 않으면 시를 공개할 수 없습니다.</li><li>&quot;나만 보기&quot;로는 그대로 이용할 수 있습니다.</li></ul>
+</li>
+<li><span class="s">운영자는 책 표지 사진을 둘러보기에 보이기 전에 확인하고, 알맞지 않으면 보이지 않게 할 수 있습니다.</span>
+<span class="s">이때 올린 이용자에게 이유를 알립니다.</span>
+</li>
+<li><span class="s">운영자의 확인은 위급한 상황을 모두 찾아내거나 곧바로 도울 수 있다는 뜻이 아닙니다.</span>
+<span class="s">위급하면 109나 119로 연락해 주세요.</span>
 </li></ol>
 </div></details>
 <details><summary><span class="no">제12조</span><h2>이용 제한</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
-<p>운영자는 이용자가 제10조를 어기면 경고, 공개 기능 제한, 일정 기간 이용 정지, 계정 해지의 순서로 이용을 제한할 수 있습니다. 위반이 무겁거나 반복되면 순서를 건너뛸 수 있습니다. 이용자는 제한에 대해 <a href="mailto:support@monosi.app">support@monosi.app</a>으로 이의를 신청할 수 있습니다.</p>
+<p><span class="s">운영자는 이용자가 제10조를 어기면 경고, 공개 기능 제한, 일정 기간 이용 정지, 계정 해지의 순서로 이용을 제한할 수 있습니다.</span>
+<span class="s">위반이 무겁거나 반복되면 순서를 건너뛸 수 있습니다.</span>
+<span class="s">이용자는 제한에 대해 <a href="mailto:support@monosi.app">support@monosi.app</a>으로 이의를 신청할 수 있습니다.</span></p>
 </div></details>
 <details><summary><span class="no">제13조</span><h2>서비스의 변경과 중단</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
 <ol>
@@ -214,7 +282,9 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 <ol>
 <li>이용자는 마이 &gt; 계정 설정에서 언제든 탈퇴할 수 있습니다.
 </li>
-<li>탈퇴하면 이용자의 계정 정보와 시, AI 피드백 기록은 개인정보 처리방침에 따라 파기되며 되살릴 수 없습니다. 공개한 시도 둘러보기에서 함께 사라집니다.
+<li><span class="s">탈퇴하면 이용자의 계정 정보와 시, AI 피드백 기록은 개인정보 처리방침에 따라 파기되며 되살릴 수 없습니다.</span>
+<span class="s">공개한 시도 둘러보기에서 함께 사라집니다.</span>
+<span class="s">필명으로 공개한 시가 있었다면 사칭을 막기 위해 그 필명을 되돌릴 수 없게 바꾼 값만 90일 동안 보관합니다.</span>
 </li>
 <li>이미 서비스 밖으로 공유된 공유 카드 이미지는 운영자가 지울 수 없습니다.
 </li></ol>
@@ -240,8 +310,8 @@ pre{margin:0;padding:2px 0 16px;font:13px/1.6 ui-monospace,Menlo,Consolas,monosp
 <details><summary><h2>운영자 정보</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
 <p>모노시는 개인이 운영하는 무료 베타 서비스입니다.</p>
 <table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
-<tr><td data-label="항목">운영자</td><td data-label="내용">모노시</td></tr>
-<tr><td data-label="항목">이메일</td><td data-label="내용"><a href="mailto:support@monosi.app">support@monosi.app</a></td></tr>
+<tr><td data-label="항목"><div>운영자</div></td><td><div>모노시</div></td></tr>
+<tr><td data-label="항목"><div>이메일</div></td><td><div><a href="mailto:support@monosi.app">support@monosi.app</a></div></td></tr>
 </tbody></table>
 </div></details>
 <details><summary><h2>부칙</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="body">
